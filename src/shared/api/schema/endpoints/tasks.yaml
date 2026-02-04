@@ -1,0 +1,171 @@
+schemas:
+  ChecklistItem:
+    type: object
+    required:
+      - id
+      - name
+      - cotegory
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      category:
+        type: string
+  Status:
+    type: string
+    enum:
+      - new
+      - appointed
+      - progress
+      - completed
+      - revision
+      - correction
+      - fixed
+      - closed
+  CommentItem:
+    type: object
+    required:
+      - id
+      - user_id
+      - text    
+    properties:
+      id:
+        type: integer
+      user_id:
+        type: integer
+      text:
+        type: string
+  Task:
+    type: object
+    properties:
+      id:
+        type: integer
+      work:
+        type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+      room:
+        type: object
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+      status:
+        $ref: '#/schemas/Status'
+      disabled:
+        type: boolean
+      comments:
+        type: array
+        items:
+          $ref: '#/schemas/CommentItem'
+      checklists:
+        type: array
+        items:
+          $ref: '#/schemas/ChecklistItem'
+    required:
+      - id
+      - work
+      - room
+      - status
+      - comments
+  CommentRequest:
+    type: object
+    required:
+      - text
+    properties:
+      text:
+        type: string
+
+getAllTasks:
+  summary: Get all tasks for current user
+  responses:
+    '200':
+      description: List of tasks
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/schemas/Task'
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+
+getTask:
+  summary: Get a task
+  parameters:
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Task show successfully
+      content:
+        application/json:
+          schema:
+            $ref: '#/schemas/Task'
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+    '404':
+      $ref: '../shared/responses.yaml#/NotFoundError'
+
+takeJobTask:
+  summary: Take a task
+  parameters:
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Task take job successfully
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+    '404':
+      $ref: '../shared/responses.yaml#/NotFoundError'
+
+closeTask:
+  summary: Close a task
+  parameters:
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Close a task
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+    '404':
+      $ref: '../shared/responses.yaml#/NotFoundError'
+
+addCommentTask:
+  summary: Add a comment
+  parameters:
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: integer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/schemas/CommentRequest'
+  responses:
+    '200':
+      description: Comment add successfully
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+    '404':
+      $ref: '../shared/responses.yaml#/NotFoundError'
+

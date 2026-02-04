@@ -1,0 +1,44 @@
+openapi: 3.0.0
+info:
+  title: Maids Collaborative Whiteboard API
+  description: API for a collaborative whiteboard application similar to Miro
+  version: 1.0.0
+
+paths:
+  /tasks:
+    get:
+      $ref: "./endpoints/tasks.yaml#/getAllTasks"
+
+  /tasks/{taskId}:
+    get:
+      $ref: "./endpoints/tasks.yaml#/getTask"
+
+    patch:
+      $ref: "./endpoints/tasks.yaml#/takeJobTask"
+
+    post:
+      $ref: "./endpoints/tasks.yaml#/closeTask"
+
+  /tasks/{taskId}/comment:
+    post:
+      $ref: "./endpoints/tasks.yaml#/addCommentTask"
+
+  /shift/{action}:
+    post:
+      $ref: "./endpoints/auth.yaml#/shift"
+
+  /csrf-cookie:
+    get:
+      summary: Get a cookie
+      responses:
+        '200':
+          description: Csrf add successfully
+
+  /login:
+    post:
+      $ref: "./endpoints/auth.yaml#/login"
+
+  /logout:
+    post:
+      $ref: "./endpoints/auth.yaml#/logout"
+

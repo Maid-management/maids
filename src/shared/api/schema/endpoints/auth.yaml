@@ -1,0 +1,77 @@
+schemas:
+  User:
+    type: object
+    required:
+      - id
+      - name
+      - phone
+      - onShift
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      onShift:
+        type: boolean
+
+  LoginRequest:
+    type: object
+    required:
+      - phone
+      - password
+    properties:
+      phone:
+        type: string
+      password:
+        type: string
+        format: password
+
+login:
+  summary: Login client
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/schemas/LoginRequest'
+  responses:
+    '200':
+      description: Login successful
+      content:
+        application/json:
+          schema:
+            $ref: '#/schemas/User'
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+
+logout:
+  summary: Logout client
+  responses:
+    '200':
+      description: Logout successful
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+
+shift:
+  summary: Change shift maid
+  parameters:
+    - name: action
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - started
+          - ended
+  responses:
+    '200':
+      description: Change successful
+      content:
+        application/json:
+          schema:
+            $ref: '#/schemas/User'
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+

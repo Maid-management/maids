@@ -1,0 +1,232 @@
+html,
+body {
+  max-width: 100vw;
+}
+
+body {
+  color: #000;
+  background: #e8eaef;
+  font-family: Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 380px;
+  // position: relative;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+  position: relative;
+}
+header {
+  padding: 1rem 0 1rem 0;
+  background-color: #fff;
+  border-bottom: 4px solid #4f46e5;
+  margin: 0 0 2rem 0;
+}
+.button {
+  color: #fff;
+  background-color: #4f46e5;
+  border-radius: 5px;
+  display: inline-block;
+  font-weight: 400;
+  font-size: 1rem;
+  padding: 1rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s linear;
+  border: none;
+  font-family: Roboto, Arial, sans-serif;
+  line-height: 1;
+  cursor: pointer;
+  &:hover {
+    background-color: #2e26a9;
+  }
+  &_big {
+    padding: 1rem;
+  }
+  &_small {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+  &_width {
+    width: 100%;
+  }
+  &_success {
+    background-color: #22c55e;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+.card {
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.1);
+  &__warning {
+    background-color: #ffffcc;
+  }
+}
+.icon {
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: block;
+  height: 20px;
+  width: 20px;
+  &_phone {
+    background-image: url("/icons/phone-icon.svg");
+  }
+  &_exit {
+    background-image: url("/icons/exit-logout-sign-out.svg");
+    width: 35px;
+    height: 35px;
+    margin: 0;
+  }
+  &_comment {
+    background-image: url("/icons/comment2.svg");
+  }
+  &_accept {
+    background-image: url("/icons/accept-check-good.svg");
+    margin: 0 0 0 5px;
+  }
+  &_arrow-left {
+    background-image: url("/icons/arrow-left.svg");
+    margin: 0 5px 0 0;
+  }
+}
+.task-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0.5rem 0;
+  &__title {
+    margin: 0 5px 0 0;
+    font-weight: 400;
+  }
+  &__room {
+    background-color: #e5e7eb;
+    font-weight: bold;
+    color: #374151;
+    padding: 0.2rem 0.5rem;
+    border-radius: 15%;
+  }
+  &__comments {
+    padding: 0 5px 0 0;
+    position: relative;
+    cursor: pointer;
+  }
+  &__comment-count {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    color: #fff;
+    background: red;
+    border-radius: 50%;
+    font-size: 11px;
+    padding: 0px 2px;
+  }
+}
+.task-action-button {
+  margin: 2rem 0 0 0;
+}
+.form-item {
+  margin: 0 0 1rem 0;
+  &__label {
+    color: #272727;
+    display: block;
+    font-weight: 300;
+    margin: 0 0 5px;
+  }
+  &__error {
+    color: #c00;
+  }
+  &_error input {
+    border: 1px solid #c00;
+  }
+}
+.form-submit {
+  margin: 2rem 0 0 0;
+  display: block;
+  width: 100%;
+}
+.base-input {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  width: 100%;
+}
+.required {
+  color: #e15a1e;
+}
+.unset-default-button {
+  background-color: unset;
+  border: none;
+}
+
+.alert {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  background-color: #fff;
+  // box-shadow: 0 0 10px rgba(34, 60, 80, 0.5);
+  &__success {
+    color: #22c55e;
+  }
+  &__error {
+    color: #c00;
+  }
+  &__message {
+    font-weight: 400;
+  }
+  &-enter {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  &-enter-active {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      opacity 300ms,
+      transform 300ms;
+  }
+  &-exit {
+    opacity: 1;
+  }
+  &-exit-active {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 300ms,
+      transform 300ms;
+  }
+}

@@ -1,0 +1,28 @@
+.check-list {
+  margin: 2rem 0 0 0;
+}
+.category {
+  margin: 2rem 0 0 0;
+}
+.accept {
+  display: flex;
+  align-items: center;
+}
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+.title {
+  padding: 0 0.5rem 0 0;
+}
+.navigate {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1rem 0;
+  color: #4338ca;
+  &:hover {
+    text-decoration: underline;
+  }
+}
