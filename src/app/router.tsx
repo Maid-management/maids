@@ -4,6 +4,7 @@ import { Providers } from "./providers";
 import { ProtectedRoute } from "./protected-route";
 import { Header } from "@/features/header";
 import { loginLoader } from "./login-loader";
+import { paramsLoader } from "./params-loader";
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,13 @@ export const router = createBrowserRouter([
             path: ROUTES.TASK,
             lazy: () => import("@/features/task/task.page"),
             HydrateFallback: () => null,
+            loader: (params) => paramsLoader(params.params.taskId),
+          },
+          {
+            path: ROUTES.TASK_FAULT,
+            lazy: () => import("@/features/task-fault/task-fault.page"),
+            HydrateFallback: () => null,
+            loader: (params) => paramsLoader(params.params.taskId),
           },
         ],
       },

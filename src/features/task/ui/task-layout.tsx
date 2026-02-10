@@ -1,8 +1,7 @@
-import styles from "@/features/task/task.module.scss";
 import type { FC } from "react";
 import type { ApiSchemas } from "@/shared/api/schema";
 import { Checklist } from "../ui/checlist";
-import { Link } from "react-router-dom";
+import { href, Link } from "react-router-dom";
 import { ROUTES } from "@/shared/model/routes";
 import { TaskComments } from "@/features/task-comment";
 import { rqClient } from "@/shared/api/instance";
@@ -14,7 +13,7 @@ interface TaskLayoutProps {
 export const TaskLayout: FC<TaskLayoutProps> = ({ task }) => {
   return (
     <div>
-      <Link to={ROUTES.TASKS} className={styles.navigate}>
+      <Link to={ROUTES.TASKS} className="navigate">
         <span className="icon icon_arrow-left"></span>Наза к списку задач
       </Link>
       <div className="card">
@@ -33,6 +32,20 @@ export const TaskLayout: FC<TaskLayoutProps> = ({ task }) => {
             params: { path: { taskId: task.id } },
           })}
         />
+        <div className="task-data-separator"></div>
+        <div className="task-data task-data_last">
+          <div className="task-data__title">
+            Указать на неисправность номера:
+          </div>
+          <div>
+            <Link
+              to={href(ROUTES.TASK_FAULT, { taskId: task.id.toString() })}
+              className="button button_small"
+            >
+              Указать
+            </Link>
+          </div>
+        </div>
       </div>
       {task.checklists && (
         <Checklist checklists={task.checklists} taskId={task.id} />

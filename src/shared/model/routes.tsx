@@ -5,11 +5,15 @@ export const ROUTES = {
   LOGIN: "/login",
   TASKS: "/tasks",
   TASK: "/tasks/:taskId",
+  TASK_FAULT: "/tasks/:taskId/fault",
   NOT_FOUND: "/not-found",
 } as const;
 
 export type PathParams = {
   [ROUTES.TASK]: {
+    taskId: string;
+  };
+  [ROUTES.TASK_FAULT]: {
     taskId: string;
   };
 };

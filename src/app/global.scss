@@ -150,9 +150,17 @@ header {
     font-size: 11px;
     padding: 0px 2px;
   }
+  &_last {
+    margin: 0;
+  }
 }
 .task-action-button {
   margin: 2rem 0 0 0;
+}
+.task-data-separator {
+  height: 1px;
+  margin: 1rem 0 1rem 0;
+  background-color: #e5e7eb;
 }
 .form-item {
   margin: 0 0 1rem 0;
@@ -162,10 +170,16 @@ header {
     font-weight: 300;
     margin: 0 0 5px;
   }
+  &__label-checkbox {
+    color: #272727;
+    margin: 0 0 0 0.5rem;
+    cursor: pointer;
+  }
   &__error {
     color: #c00;
   }
-  &_error input {
+  &_error input,
+  &_error textarea {
     border: 1px solid #c00;
   }
 }
@@ -188,6 +202,12 @@ header {
 .unset-default-button {
   background-color: unset;
   border: none;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #4f46e5;
+  width: 15px;
+  height: 15px;
 }
 
 .alert {
@@ -228,5 +248,14 @@ header {
     transition:
       opacity 300ms,
       transform 300ms;
+  }
+}
+.navigate {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1rem 0;
+  color: #4338ca;
+  &:hover {
+    text-decoration: underline;
   }
 }

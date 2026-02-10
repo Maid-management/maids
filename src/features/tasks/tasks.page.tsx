@@ -24,7 +24,8 @@ const TasksPage: FC = () => {
           return data.map((task) => {
             task.disabled =
               index !== -1 &&
-              (task.status !== "progress" || task.status !== "correction");
+              task.status !== "progress" &&
+              task.status !== "correction";
             return task;
           });
         },

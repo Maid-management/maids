@@ -9,10 +9,9 @@ import { Loader } from "@/features/loader";
 const TaskPage: FC = () => {
   const params = useParams<PathParams[typeof ROUTES.TASK]>();
 
-  //TODO перенести на уровень роутера
-  const taskId = params.taskId === undefined ? 0 : Number(params.taskId);
+  const taskId = params.taskId;
 
-  const { data, isLoading } = useTaskQuery({ taskId });
+  const { data, isLoading } = useTaskQuery(Number(taskId));
 
   if (isLoading) return <Loader />;
 

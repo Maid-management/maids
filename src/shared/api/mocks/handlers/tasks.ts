@@ -1,44 +1,56 @@
 import { http } from "../http";
 import type { ApiSchemas } from "../../schema";
+import { HttpResponse } from "msw";
 
 const tasks: ApiSchemas["Task"][] = [
   {
     id: 1,
-    type: "Текущая",
-    number: 401,
-    status: "Новая",
+    work: {
+      id: 1,
+      name: "Текущая",
+    },
+    room: {
+      id: 1,
+      name: "401",
+    },
+    status: "new",
     comments: [
       {
         id: 1,
         user_id: 5,
-        message: "Моющее у админа",
+        text: "Моющее у админа",
       },
       {
         id: 2,
         user_id: 5,
-        message: "Взьми перед уборкой!",
+        text: "Взьми перед уборкой!",
       },
     ],
   },
   {
     id: 2,
-    type: "Текущая",
-    number: 402,
-    status: "Новая",
+    work: {
+      id: 1,
+      name: "Текущая",
+    },
+    room: {
+      id: 3,
+      name: "402",
+    },
+    status: "new",
     comments: [],
   },
   {
     id: 3,
-    type: "генеральная",
-    number: 403,
-    status: "Новая",
-    comments: [],
-  },
-  {
-    id: 4,
-    type: "текущая",
-    number: 503,
-    status: "Новая",
+    work: {
+      id: 1,
+      name: "Текущая",
+    },
+    room: {
+      id: 3,
+      name: "405",
+    },
+    status: "new",
     comments: [],
   },
 ];
@@ -56,7 +68,7 @@ export const taskHandlers = [
       return HttpResponse.json({ message: "Board not found" }, { status: 404 });
     }
 
-    tasks[index].status = "В работе";
+    tasks[index].status = "new";
 
     return new HttpResponse(null, { status: 204 });
   }),
@@ -70,10 +82,10 @@ export const taskHandlers = [
       return HttpResponse.json({ message: "Board not found" }, { status: 404 });
     }
 
-    tasks[index].checklist = [
-      { id: 1, text: "Чистота душевой" },
-      { id: 2, text: "Чистота раковины" },
-      { id: 3, text: "заправка постельного белья" },
+    tasks[index].checklists = [
+      { id: 1, name: "Чистота душевой", category: "clan" },
+      { id: 2, name: "Чистота раковины", category: "clan" },
+      { id: 3, name: "заправка постельного белья", category: "clan" },
     ];
 
     return HttpResponse.json(tasks[index]);
@@ -95,24 +107,24 @@ export const taskHandlers = [
       {
         id: 5,
         user_id: 1,
-        message: data.text,
+        text: data.text,
       } as ApiSchemas["CommentItem"],
     ];
 
     return new HttpResponse(null, { status: 200 });
   }),
 
-  http.post("/tasks/{taskId}", async ({ params }) => {
-    const { taskId } = params;
-    const index = tasks.findIndex((task) => task.id === Number(taskId));
-
-    if (index === -1) {
-      return HttpResponse.json({ message: "Board not found" }, { status: 404 });
-    }
-
-    tasks.splice(index, 1);
-    //await delay(5000);
-
-    return HttpResponse.json(tasks);
-  }),
+  // http.post("/tasks/{taskId}", async ({ params }) => {
+  //   const { taskId } = params;
+  //   const index = tasks.findIndex((task) => task.id === Number(taskId));
+  //
+  //   if (index === -1) {
+  //     return HttpResponse.json({ message: "Board not found" }, { status: 404 });
+  //   }
+  //
+  //   tasks.splice(index, 1);
+  //   //await delay(5000);
+  //
+  //   return HttpResponse.json(tasks);
+  // }),
 ];

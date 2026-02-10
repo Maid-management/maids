@@ -81,6 +81,20 @@ schemas:
       text:
         type: string
 
+  FaultRequest:
+    type: object
+    required:
+      - text
+      - defects
+    properties:
+      defects:
+        type: array
+        items: 
+          type: string
+      text:
+        type: string
+
+
 getAllTasks:
   summary: Get all tasks for current user
   responses:
@@ -169,3 +183,24 @@ addCommentTask:
     '404':
       $ref: '../shared/responses.yaml#/NotFoundError'
 
+addFaultTask:
+  summary: Add a fautl for tast
+  parameters:
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: integer
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/schemas/FaultRequest'
+  responses:
+    '200':
+      description: Fautl add successfully
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+    '404':
+      $ref: '../shared/responses.yaml#/NotFoundError'

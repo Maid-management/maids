@@ -23,6 +23,10 @@ paths:
     post:
       $ref: "./endpoints/tasks.yaml#/addCommentTask"
 
+  /tasks/{taskId}/fault:
+    post:
+      $ref: "./endpoints/tasks.yaml#/addFaultTask"
+
   /shift/{action}:
     post:
       $ref: "./endpoints/auth.yaml#/shift"
@@ -41,4 +45,8 @@ paths:
   /logout:
     post:
       $ref: "./endpoints/auth.yaml#/logout"
+
+  /defects:
+    get:
+      $ref: "./endpoints/defects.yaml#/getAllDefects"
 

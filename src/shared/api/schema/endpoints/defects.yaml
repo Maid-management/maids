@@ -1,0 +1,26 @@
+schemas:
+  Defects:
+    type: object
+    required:
+      - id
+      - name
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+  
+getAllDefects:
+  summary: Get all defects
+  responses:
+    '200':
+      description: List of defects
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/schemas/Defects'
+    '401':
+      $ref: '../shared/responses.yaml#/UnauthorizedError'
+

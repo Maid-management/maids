@@ -14,6 +14,7 @@ export function useAddCommentTask(invalidateOption: object) {
       },
       onSuccess: (data) => {
         console.log("onSuccess");
+        console.log(data);
       },
     },
   );
